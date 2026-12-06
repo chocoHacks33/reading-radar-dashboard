@@ -164,6 +164,110 @@ h1 {
   font-size: 0.78rem;
 }
 
+.goal-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  gap: 52px;
+  margin-top: 64px;
+  padding: 34px;
+  border-radius: 20px;
+  background: var(--forest-dark);
+  color: white;
+}
+
+.goal-panel h2 {
+  margin-bottom: 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.goal-panel__intro > p:last-child,
+.goal-panel__tracker > p {
+  margin-bottom: 0;
+  color: #cbdad2;
+}
+
+.goal-panel__tracker {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.goal-meter-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+}
+
+.goal-panel progress {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.goal-panel progress::-webkit-progress-bar {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.goal-panel progress::-webkit-progress-value {
+  background: var(--gold);
+}
+
+.goal-panel progress::-moz-progress-bar {
+  background: var(--gold);
+}
+
+.goal-panel__tracker > p {
+  margin-top: 10px;
+  font-size: 0.78rem;
+}
+
+.goal-form {
+  margin-top: 20px;
+}
+
+.goal-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: #dbe7e0;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.goal-form > div {
+  display: flex;
+  gap: 8px;
+}
+
+.goal-form input,
+.goal-form button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.goal-form input {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 11px;
+  background: white;
+  color: var(--ink);
+}
+
+.goal-form button {
+  flex: none;
+  padding: 8px 14px;
+  background: var(--gold);
+  color: #2f210b;
+  cursor: pointer;
+  font-weight: 800;
+}
+
 .shelf-section {
   padding: 76px 0 96px;
 }
@@ -331,6 +435,11 @@ progress::-moz-progress-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .goal-panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .section-heading > p {
     text-align: left;
   }
@@ -353,6 +462,19 @@ progress::-moz-progress-bar {
   .summary-card,
   .book-card {
     padding: 20px;
+  }
+
+  .goal-panel {
+    padding: 24px 20px;
+  }
+
+  .goal-panel__tracker {
+    padding: 18px;
+  }
+
+  .goal-form > div {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .shelf-section {
