@@ -78,6 +78,26 @@ export function getReadingSummary(items) {
   };
 }
 
+export function getFormatInsights(items) {
+  const totals = new Map();
+
+  items.forEach((book) => {
+    const format = book.format || "Unspecified";
+    const current = totals.get(format) || { format, books: 0, pagesRead: 0 };
+    current.books += 1;
+    current.pagesRead += Math.max(0, Number.isFinite(book.pagesRead) ? book.pagesRead : 0);
+    totals.set(format, current);
+  });
+
+  const allPagesRead = [...totals.values()].reduce((sum, insight) => sum + insight.pagesRead, 0);
+  return [...totals.values()]
+    .map((insight) => ({
+      ...insight,
+      pageShare: allPagesRead ? Math.round((insight.pagesRead / allPagesRead) * 100) : 0,
+    }))
+    .sort((left, right) => right.pagesRead - left.pagesRead || left.format.localeCompare(right.format));
+}
+
 export function formatTargetDate(value, locale = "en-SG") {
   const parts = value.split("-").map(Number);
   if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part))) return "No target date";

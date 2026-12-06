@@ -1,4 +1,4 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { books, formatTargetDate, getFormatInsights, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -8,6 +8,33 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const formatInsights = document.querySelector("[data-format-insights]");
+
+getFormatInsights(books).forEach((insight) => {
+  const article = document.createElement("article");
+  article.className = "format-card";
+
+  const heading = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = insight.format;
+  const count = document.createElement("span");
+  count.textContent = insight.books + (insight.books === 1 ? " book" : " books");
+  heading.append(title, count);
+
+  const pages = document.createElement("strong");
+  pages.textContent = insight.pagesRead.toLocaleString("en-SG") + " pages";
+
+  const shareLabel = document.createElement("p");
+  shareLabel.textContent = insight.pageShare + "% of all recorded pages";
+
+  const progress = document.createElement("progress");
+  progress.max = 100;
+  progress.value = insight.pageShare;
+  progress.setAttribute("aria-label", insight.format + " share of recorded pages");
+
+  article.append(heading, pages, shareLabel, progress);
+  formatInsights.append(article);
+});
 
 function createBookCard(book) {
   const card = document.createElement("article");
