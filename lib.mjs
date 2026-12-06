@@ -78,6 +78,24 @@ export function getReadingSummary(items) {
   };
 }
 
+export function normalizePageGoal(value, fallback = 2_000) {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed <= 0) return fallback;
+  return Math.min(1_000_000, Math.round(parsed));
+}
+
+export function getPageGoalProgress(pagesRead, requestedGoal) {
+  const goal = normalizePageGoal(requestedGoal);
+  const current = Math.max(0, Number.isFinite(pagesRead) ? pagesRead : 0);
+  return {
+    current,
+    goal,
+    percentage: Math.round(Math.min(1, current / goal) * 100),
+    remaining: Math.max(0, goal - current),
+    isComplete: current >= goal,
+  };
+}
+
 export function formatTargetDate(value, locale = "en-SG") {
   const parts = value.split("-").map(Number);
   if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part))) return "No target date";

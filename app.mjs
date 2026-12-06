@@ -1,4 +1,11 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import {
+  books,
+  formatTargetDate,
+  getPageGoalProgress,
+  getReadingSummary,
+  normalizePageGoal,
+  percentRead,
+} from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -8,6 +15,44 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const goalForm = document.querySelector("[data-goal-form]");
+const goalInput = document.querySelector("[data-goal-input]");
+const goalProgress = document.querySelector("[data-goal-progress]");
+const goalPercentage = document.querySelector("[data-goal-percentage]");
+const goalStatus = document.querySelector("[data-goal-status]");
+const goalStorageKey = "reading-radar-pages-goal";
+
+function loadPageGoal() {
+  try {
+    return normalizePageGoal(localStorage.getItem(goalStorageKey));
+  } catch {
+    return normalizePageGoal(null);
+  }
+}
+
+function renderPageGoal(requestedGoal) {
+  const progress = getPageGoalProgress(summary.pagesRead, requestedGoal);
+  goalInput.value = progress.goal;
+  goalProgress.max = progress.goal;
+  goalProgress.value = Math.min(progress.current, progress.goal);
+  goalPercentage.textContent = progress.percentage + "%";
+  goalStatus.textContent = progress.isComplete
+    ? "Goal reached — " + progress.current.toLocaleString("en-SG") + " pages recorded."
+    : progress.remaining.toLocaleString("en-SG") + " pages to go · " + progress.current.toLocaleString("en-SG") + " recorded.";
+}
+
+goalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const goal = normalizePageGoal(goalInput.value);
+  try {
+    localStorage.setItem(goalStorageKey, String(goal));
+  } catch {
+    // The goal still works for this session when storage is unavailable.
+  }
+  renderPageGoal(goal);
+});
+
+renderPageGoal(loadPageGoal());
 
 function createBookCard(book) {
   const card = document.createElement("article");

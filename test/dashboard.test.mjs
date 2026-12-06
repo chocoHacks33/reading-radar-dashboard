@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTargetDate, getReadingSummary, percentRead } from "../lib.mjs";
+import {
+  formatTargetDate,
+  getPageGoalProgress,
+  getReadingSummary,
+  normalizePageGoal,
+  percentRead,
+} from "../lib.mjs";
 
 test("percentRead clamps invalid and out-of-range values", () => {
   assert.equal(percentRead({ pages: 200, pagesRead: 70 }), 35);
@@ -31,6 +37,27 @@ test("getReadingSummary handles an empty shelf", () => {
     currentlyReading: 0,
     completionRate: 0,
   });
+});
+
+test("normalizePageGoal accepts useful values and falls back safely", () => {
+  assert.equal(normalizePageGoal("3500"), 3500);
+  assert.equal(normalizePageGoal(24.7), 25);
+  assert.equal(normalizePageGoal(0), 2000);
+  assert.equal(normalizePageGoal("not a number"), 2000);
+  assert.equal(normalizePageGoal(2_000_000), 1_000_000);
+});
+
+test("getPageGoalProgress reports remaining and completed states", () => {
+  assert.deepEqual(getPageGoalProgress(750, 3000), {
+    current: 750,
+    goal: 3000,
+    percentage: 25,
+    remaining: 2250,
+    isComplete: false,
+  });
+  assert.equal(getPageGoalProgress(3250, 3000).percentage, 100);
+  assert.equal(getPageGoalProgress(3250, 3000).remaining, 0);
+  assert.equal(getPageGoalProgress(3250, 3000).isComplete, true);
 });
 
 test("formatTargetDate parses calendar dates without UTC rollover", () => {

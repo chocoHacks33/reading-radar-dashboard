@@ -48,6 +48,29 @@
         </article>
       </section>
 
+      <section class="goal-panel" aria-labelledby="goal-title">
+        <div class="goal-panel__intro">
+          <p class="eyebrow">Annual goal</p>
+          <h2 id="goal-title">Turn recorded pages into momentum.</h2>
+          <p>Set a personal target. It stays on this device and uses pages recorded on the current shelf.</p>
+        </div>
+        <div class="goal-panel__tracker">
+          <div class="goal-meter-label">
+            <span>Page progress</span>
+            <strong data-goal-percentage>0%</strong>
+          </div>
+          <progress data-goal-progress aria-label="Progress toward annual page goal" max="2000" value="0"></progress>
+          <p data-goal-status aria-live="polite">Loading page goal…</p>
+          <form class="goal-form" data-goal-form>
+            <label for="page-goal">Annual page target</label>
+            <div>
+              <input id="page-goal" data-goal-input type="number" min="1" max="1000000" step="1" inputmode="numeric" required />
+              <button type="submit">Update goal</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
       <section class="shelf-section" aria-labelledby="shelf-title">
         <div class="section-heading">
           <div>
