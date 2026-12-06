@@ -184,11 +184,32 @@ h1 {
   letter-spacing: -0.03em;
 }
 
-.section-heading > p {
+.section-actions {
   max-width: 280px;
-  margin-bottom: 5px;
-  color: var(--muted);
   text-align: right;
+}
+
+.section-actions p {
+  max-width: 280px;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.export-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--forest);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--forest-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.export-button:hover {
+  background: var(--mint);
 }
 
 .book-shelf {
@@ -331,8 +352,13 @@ progress::-moz-progress-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .section-heading > p {
+  .section-actions {
+    max-width: none;
     text-align: left;
+  }
+
+  .section-actions p {
+    max-width: none;
   }
 }
 

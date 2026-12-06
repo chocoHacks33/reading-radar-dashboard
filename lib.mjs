@@ -78,6 +78,31 @@ export function getReadingSummary(items) {
   };
 }
 
+export function protectSpreadsheetValue(value) {
+  const text = String(value ?? "");
+  return /^[\t\r]|^\s*[=+\-@]/.test(text) ? "'" + text : text;
+}
+
+export function escapeCsvCell(value) {
+  return '"' + protectSpreadsheetValue(value).replaceAll('"', '""') + '"';
+}
+
+export function booksToCsv(items) {
+  const columns = [
+    ["Title", "title"],
+    ["Author", "author"],
+    ["Genre", "genre"],
+    ["Format", "format"],
+    ["Status", "status"],
+    ["Pages", "pages"],
+    ["Pages read", "pagesRead"],
+    ["Target date", "targetDate"],
+  ];
+  const header = columns.map(([label]) => escapeCsvCell(label)).join(",");
+  const rows = items.map((book) => columns.map(([, key]) => escapeCsvCell(book[key])).join(","));
+  return [header, ...rows].join("\r\n");
+}
+
 export function formatTargetDate(value, locale = "en-SG") {
   const parts = value.split("-").map(Number);
   if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part))) return "No target date";
