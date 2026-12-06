@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTargetDate, getReadingSummary, percentRead } from "../lib.mjs";
+import {
+  filterBooksByGenre,
+  formatTargetDate,
+  getGenres,
+  getReadingSummary,
+  percentRead,
+} from "../lib.mjs";
 
 test("percentRead clamps invalid and out-of-range values", () => {
   assert.equal(percentRead({ pages: 200, pagesRead: 70 }), 35);
@@ -31,6 +37,18 @@ test("getReadingSummary handles an empty shelf", () => {
     currentlyReading: 0,
     completionRate: 0,
   });
+});
+
+test("getGenres returns a sorted list without duplicates", () => {
+  const items = [{ genre: "Nature" }, { genre: "Design" }, { genre: "Nature" }];
+  assert.deepEqual(getGenres(items), ["Design", "Nature"]);
+});
+
+test("filterBooksByGenre keeps exact matches and supports All", () => {
+  const items = [{ title: "A", genre: "Nature" }, { title: "B", genre: "Design" }];
+  assert.deepEqual(filterBooksByGenre(items, "Nature"), [items[0]]);
+  assert.deepEqual(filterBooksByGenre(items, "All"), items);
+  assert.notEqual(filterBooksByGenre(items, "All"), items);
 });
 
 test("formatTargetDate parses calendar dates without UTC rollover", () => {

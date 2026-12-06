@@ -78,6 +78,15 @@ export function getReadingSummary(items) {
   };
 }
 
+export function getGenres(items) {
+  return [...new Set(items.map((book) => book.genre))].sort((left, right) => left.localeCompare(right));
+}
+
+export function filterBooksByGenre(items, genre) {
+  if (!genre || genre === "All") return [...items];
+  return items.filter((book) => book.genre === genre);
+}
+
 export function formatTargetDate(value, locale = "en-SG") {
   const parts = value.split("-").map(Number);
   if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part))) return "No target date";

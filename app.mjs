@@ -1,4 +1,11 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import {
+  books,
+  filterBooksByGenre,
+  formatTargetDate,
+  getGenres,
+  getReadingSummary,
+  percentRead,
+} from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -8,6 +15,8 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const genreFilter = document.querySelector("[data-genre-filter]");
+const filterStatus = document.querySelector("[data-filter-status]");
 
 function createBookCard(book) {
   const card = document.createElement("article");
@@ -54,5 +63,22 @@ function createBookCard(book) {
   return card;
 }
 
-books.forEach((book) => shelf.append(createBookCard(book)));
+function renderBooks(items) {
+  shelf.replaceChildren(...items.map(createBookCard));
+  const label = items.length === books.length ? "all " + books.length + " books" : items.length + " matching books";
+  filterStatus.textContent = "Showing " + label;
+}
+
+getGenres(books).forEach((genre) => {
+  const option = document.createElement("option");
+  option.value = genre;
+  option.textContent = genre;
+  genreFilter.append(option);
+});
+
+genreFilter.addEventListener("change", () => {
+  renderBooks(filterBooksByGenre(books, genreFilter.value));
+});
+
+renderBooks(books);
 

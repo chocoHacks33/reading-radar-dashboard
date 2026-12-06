@@ -191,6 +191,46 @@ h1 {
   text-align: right;
 }
 
+.shelf-tools {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.7);
+}
+
+.shelf-tools label,
+.shelf-tools label span {
+  display: block;
+}
+
+.shelf-tools label span {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.shelf-tools select {
+  min-width: 190px;
+  padding: 9px 34px 9px 11px;
+  border: 1px solid #bfc8c1;
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.shelf-tools p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .book-shelf {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -348,6 +388,20 @@ progress::-moz-progress-bar {
   .summary-grid,
   .book-shelf {
     grid-template-columns: 1fr;
+  }
+
+  .shelf-tools {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .shelf-tools select {
+    width: 100%;
+  }
+
+  .shelf-tools p {
+    margin-bottom: 0;
   }
 
   .summary-card,
