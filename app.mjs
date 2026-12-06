@@ -1,4 +1,4 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { books, formatTargetDate, getReadingSummary, getUpcomingTargets, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -8,6 +8,33 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const targetList = document.querySelector("[data-target-list]");
+
+function targetLabel(days) {
+  if (days === 0) return "Due today";
+  if (days === 1) return "Due tomorrow";
+  return "Due in " + days + " days";
+}
+
+const upcomingTargets = getUpcomingTargets(books);
+
+if (upcomingTargets.length === 0) {
+  const emptyState = document.createElement("li");
+  emptyState.className = "target-list__empty";
+  emptyState.textContent = "No reading targets are due in the next 30 days.";
+  targetList.append(emptyState);
+}
+
+upcomingTargets.forEach(({ book, daysRemaining }) => {
+  const item = document.createElement("li");
+  const title = document.createElement("strong");
+  title.textContent = book.title;
+  const detail = document.createElement("span");
+  const pagesRemaining = Math.max(0, book.pages - book.pagesRead);
+  detail.textContent = targetLabel(daysRemaining) + " · " + pagesRemaining.toLocaleString("en-SG") + " pages left";
+  item.append(title, detail);
+  targetList.append(item);
+});
 
 function createBookCard(book) {
   const card = document.createElement("article");

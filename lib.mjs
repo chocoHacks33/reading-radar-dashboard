@@ -78,6 +78,27 @@ export function getReadingSummary(items) {
   };
 }
 
+function calendarDayNumber(year, monthIndex, day) {
+  return Math.floor(Date.UTC(year, monthIndex, day) / 86_400_000);
+}
+
+export function daysUntilTarget(value, today = new Date()) {
+  const parts = value.split("-").map(Number);
+  if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part))) return null;
+  const [year, month, day] = parts;
+  const target = calendarDayNumber(year, month - 1, day);
+  const current = calendarDayNumber(today.getFullYear(), today.getMonth(), today.getDate());
+  return target - current;
+}
+
+export function getUpcomingTargets(items, today = new Date(), windowDays = 30) {
+  return items
+    .filter((book) => book.status !== "Finished")
+    .map((book) => ({ book, daysRemaining: daysUntilTarget(book.targetDate, today) }))
+    .filter(({ daysRemaining }) => daysRemaining !== null && daysRemaining >= 0 && daysRemaining <= windowDays)
+    .sort((left, right) => left.daysRemaining - right.daysRemaining);
+}
+
 export function formatTargetDate(value, locale = "en-SG") {
   const parts = value.split("-").map(Number);
   if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part))) return "No target date";
