@@ -1,4 +1,4 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { books, booksToCsv, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -8,6 +8,29 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const exportButton = document.querySelector("[data-export-books]");
+const exportStatus = document.querySelector("[data-export-status]");
+
+function localDateStamp(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return year + "-" + month + "-" + day;
+}
+
+exportButton.addEventListener("click", () => {
+  const csv = "\uFEFF" + booksToCsv(books);
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "reading-radar-" + localDateStamp() + ".csv";
+  link.hidden = true;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  exportStatus.textContent = "Exported " + books.length + " books to CSV.";
+});
 
 function createBookCard(book) {
   const card = document.createElement("article");
