@@ -67,6 +67,17 @@ export function percentRead(book) {
   return Math.round(Math.min(1, Math.max(0, pagesRead / book.pages)) * 100);
 }
 
+export function sortBooks(items, order = "target-soonest") {
+  const sorted = [...items];
+  const comparators = {
+    "target-soonest": (left, right) => left.targetDate.localeCompare(right.targetDate),
+    "progress-highest": (left, right) => percentRead(right) - percentRead(left),
+    "title-az": (left, right) => left.title.localeCompare(right.title),
+  };
+
+  return sorted.sort(comparators[order] ?? comparators["target-soonest"]);
+}
+
 export function getReadingSummary(items) {
   const finished = items.filter((book) => book.status === "Finished").length;
 

@@ -1,4 +1,4 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { books, formatTargetDate, getReadingSummary, percentRead, sortBooks } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -8,6 +8,7 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const sortSelect = document.querySelector("[data-book-sort]");
 
 function createBookCard(book) {
   const card = document.createElement("article");
@@ -54,5 +55,11 @@ function createBookCard(book) {
   return card;
 }
 
-books.forEach((book) => shelf.append(createBookCard(book)));
+function renderShelf(order) {
+  shelf.replaceChildren(...sortBooks(books, order).map(createBookCard));
+}
+
+sortSelect.addEventListener("change", () => renderShelf(sortSelect.value));
+
+renderShelf(sortSelect.value);
 
