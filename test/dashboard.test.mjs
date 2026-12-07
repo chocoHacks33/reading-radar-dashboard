@@ -1,6 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { formatTargetDate, getReadingSummary, percentRead } from "../lib.mjs";
+
+test("print report controls and print-only layout stay wired together", async () => {
+  const [html, css, app] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../styles.css", import.meta.url), "utf8"),
+    readFile(new URL("../app.mjs", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(html, /data-print-report/);
+  assert.match(app, /window\.print\(\)/);
+  assert.match(css, /@media print/);
+  assert.match(css, /break-inside: avoid/);
+});
 
 test("percentRead clamps invalid and out-of-range values", () => {
   assert.equal(percentRead({ pages: 200, pagesRead: 70 }), 35);

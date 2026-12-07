@@ -8,6 +8,9 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const printButton = document.querySelector("[data-print-report]");
+
+printButton.addEventListener("click", () => window.print());
 
 function createBookCard(book) {
   const card = document.createElement("article");
