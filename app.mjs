@@ -1,4 +1,4 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { books, formatShelfSnapshot, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -8,6 +8,34 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const copyButton = document.querySelector("[data-copy-shelf]");
+const copyStatus = document.querySelector("[data-copy-status]");
+
+async function copyShelfSnapshot() {
+  const snapshot = formatShelfSnapshot(books);
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(snapshot);
+    } else {
+      const textArea = document.createElement("textarea");
+      textArea.value = snapshot;
+      textArea.setAttribute("readonly", "");
+      textArea.className = "copy-fallback";
+      document.body.append(textArea);
+      textArea.select();
+      const copied = document.execCommand("copy");
+      textArea.remove();
+      if (!copied) throw new Error("Copy command was unavailable");
+    }
+
+    copyStatus.textContent = "Shelf snapshot copied.";
+  } catch {
+    copyStatus.textContent = "Could not copy the snapshot. Check clipboard permissions and try again.";
+  }
+}
+
+copyButton.addEventListener("click", copyShelfSnapshot);
 
 function createBookCard(book) {
   const card = document.createElement("article");

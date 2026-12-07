@@ -1,6 +1,27 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTargetDate, getReadingSummary, percentRead } from "../lib.mjs";
+import { formatShelfSnapshot, formatTargetDate, getReadingSummary, percentRead } from "../lib.mjs";
+
+test("formatShelfSnapshot creates a portable progress summary", () => {
+  const snapshot = formatShelfSnapshot(
+    [
+      {
+        title: "Small Things Like These",
+        author: "Claire Keegan",
+        status: "Reading",
+        pages: 128,
+        pagesRead: 64,
+        targetDate: "2026-12-20",
+      },
+    ],
+    "en-SG",
+  );
+
+  assert.match(snapshot, /^Reading Radar snapshot/m);
+  assert.match(snapshot, /1 book · 64 of 128 pages read/);
+  assert.match(snapshot, /Small Things Like These — 64\/128 pages \(50%\)/);
+  assert.match(snapshot, /target 20 Dec 2026/);
+});
 
 test("percentRead clamps invalid and out-of-range values", () => {
   assert.equal(percentRead({ pages: 200, pagesRead: 70 }), 35);
