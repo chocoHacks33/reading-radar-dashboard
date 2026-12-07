@@ -1,4 +1,4 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { books, filterBooks, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -8,6 +8,8 @@ document.querySelector("[data-currently-reading]").textContent = summary.current
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
 
 const shelf = document.querySelector("[data-book-shelf]");
+const searchInput = document.querySelector("[data-book-search]");
+const searchStatus = document.querySelector("[data-search-status]");
 
 function createBookCard(book) {
   const card = document.createElement("article");
@@ -54,5 +56,19 @@ function createBookCard(book) {
   return card;
 }
 
-books.forEach((book) => shelf.append(createBookCard(book)));
+function renderShelf(items) {
+  shelf.replaceChildren(...items.map(createBookCard));
+  searchStatus.textContent = `${items.length} ${items.length === 1 ? "book" : "books"} shown`;
+
+  if (!items.length) {
+    const emptyState = document.createElement("p");
+    emptyState.className = "empty-state";
+    emptyState.textContent = "No books match that search. Try a title, author, genre, format, or status.";
+    shelf.append(emptyState);
+  }
+}
+
+searchInput.addEventListener("input", () => renderShelf(filterBooks(books, searchInput.value)));
+
+renderShelf(books);
 

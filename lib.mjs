@@ -67,6 +67,17 @@ export function percentRead(book) {
   return Math.round(Math.min(1, Math.max(0, pagesRead / book.pages)) * 100);
 }
 
+export function filterBooks(items, query) {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  if (!normalizedQuery) return [...items];
+
+  return items.filter((book) =>
+    [book.title, book.author, book.genre, book.format, book.status]
+      .filter(Boolean)
+      .some((value) => value.toLocaleLowerCase().includes(normalizedQuery)),
+  );
+}
+
 export function getReadingSummary(items) {
   const finished = items.filter((book) => book.status === "Finished").length;
 
