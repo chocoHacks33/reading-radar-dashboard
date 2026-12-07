@@ -1,6 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTargetDate, getReadingSummary, percentRead } from "../lib.mjs";
+import { formatTargetDate, getReadingPace, getReadingSummary, percentRead } from "../lib.mjs";
+
+test("getReadingPace calculates an inclusive daily target using calendar dates", () => {
+  const today = new Date(2026, 11, 7, 23, 45);
+
+  assert.deepEqual(getReadingPace({ pages: 408, pagesRead: 260, targetDate: "2026-12-18" }, today), {
+    state: "active",
+    remainingPages: 148,
+    daysAvailable: 12,
+    pagesPerDay: 13,
+  });
+  assert.equal(getReadingPace({ pages: 100, pagesRead: 20, targetDate: "2026-12-01" }, today).state, "overdue");
+  assert.equal(getReadingPace({ pages: 100, pagesRead: 100, targetDate: "2026-12-18" }, today).state, "complete");
+  assert.equal(getReadingPace({ pages: 100, pagesRead: 20, targetDate: "not-a-date" }, today).state, "no-target");
+});
 
 test("percentRead clamps invalid and out-of-range values", () => {
   assert.equal(percentRead({ pages: 200, pagesRead: 70 }), 35);

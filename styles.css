@@ -292,6 +292,21 @@ progress::-moz-progress-bar {
   margin: 14px 0 0;
 }
 
+.target-pace {
+  margin: 5px 0 0;
+  color: var(--forest);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.target-pace--overdue {
+  color: #8a3e2d;
+}
+
+.target-pace--complete {
+  color: #704a15;
+}
+
 .site-footer {
   padding: 22px 0 34px;
   border-top: 1px solid var(--line);
