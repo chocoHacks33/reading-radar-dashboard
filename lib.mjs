@@ -67,6 +67,23 @@ export function percentRead(book) {
   return Math.round(Math.min(1, Math.max(0, pagesRead / book.pages)) * 100);
 }
 
+export function formatShelfSnapshot(items, locale = "en-SG") {
+  const summary = getReadingSummary(items);
+  const totalPages = items.reduce((total, book) => total + Math.max(0, book.pages || 0), 0);
+  const number = new Intl.NumberFormat(locale);
+  const lines = items.map(
+    (book) =>
+      `- ${book.title} — ${number.format(Math.max(0, book.pagesRead || 0))}/${number.format(Math.max(0, book.pages || 0))} pages (${percentRead(book)}%) · ${book.status} · target ${formatTargetDate(book.targetDate, locale)}`,
+  );
+
+  return [
+    "Reading Radar snapshot",
+    `${summary.totalBooks} ${summary.totalBooks === 1 ? "book" : "books"} · ${number.format(summary.pagesRead)} of ${number.format(totalPages)} pages read`,
+    "",
+    ...lines,
+  ].join("\n");
+}
+
 export function getReadingSummary(items) {
   const finished = items.filter((book) => book.status === "Finished").length;
 

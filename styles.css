@@ -191,6 +191,48 @@ h1 {
   text-align: right;
 }
 
+.shelf-actions {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  max-width: 320px;
+}
+
+.shelf-actions p {
+  margin: 0;
+  color: var(--muted);
+  text-align: right;
+}
+
+.copy-button {
+  padding: 10px 14px;
+  border: 1px solid var(--forest);
+  border-radius: 10px;
+  background: var(--forest);
+  color: white;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: var(--forest-dark);
+}
+
+.copy-status {
+  min-height: 1.2em;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.copy-fallback {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+}
+
 .book-shelf {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -332,6 +374,16 @@ progress::-moz-progress-bar {
   }
 
   .section-heading > p {
+    text-align: left;
+  }
+
+  .shelf-actions {
+    justify-items: start;
+    max-width: none;
+  }
+
+  .shelf-actions p,
+  .copy-status {
     text-align: left;
   }
 }
