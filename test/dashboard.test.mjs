@@ -1,6 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatTargetDate, getReadingSummary, percentRead } from "../lib.mjs";
+import { filterBooks, formatTargetDate, getReadingSummary, percentRead } from "../lib.mjs";
+
+test("filterBooks searches across shelf metadata without mutating the source", () => {
+  const shelf = [
+    { title: "Sea of Tranquility", author: "Emily St. John Mandel", genre: "Fiction", format: "Ebook", status: "Reading" },
+    { title: "The Creative Act", author: "Rick Rubin", genre: "Creativity", format: "Audio", status: "Queued" },
+  ];
+
+  assert.deepEqual(filterBooks(shelf, "EMILY"), [shelf[0]]);
+  assert.deepEqual(filterBooks(shelf, "audio"), [shelf[1]]);
+  assert.deepEqual(filterBooks(shelf, "finished"), []);
+  assert.deepEqual(filterBooks(shelf, "  "), shelf);
+  assert.equal(shelf.length, 2);
+});
 
 test("percentRead clamps invalid and out-of-range values", () => {
   assert.equal(percentRead({ pages: 200, pagesRead: 70 }), 35);
