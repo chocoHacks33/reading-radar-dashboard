@@ -191,6 +191,28 @@ h1 {
   text-align: right;
 }
 
+.sort-control {
+  display: grid;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.sort-control label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.sort-control select {
+  min-height: 44px;
+  padding: 9px 36px 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
 .book-shelf {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -333,6 +355,10 @@ progress::-moz-progress-bar {
 
   .section-heading > p {
     text-align: left;
+  }
+
+  .sort-control {
+    width: 100%;
   }
 }
 
