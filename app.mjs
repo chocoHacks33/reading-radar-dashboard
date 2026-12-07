@@ -1,4 +1,4 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { books, formatTargetDate, getReadingPace, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -50,7 +50,20 @@ function createBookCard(book) {
   target.className = "target-date";
   target.textContent = "Target · " + formatTargetDate(book.targetDate);
 
-  card.append(top, details, progressLabel, progress, target);
+  const pace = getReadingPace(book);
+  const paceLabel = document.createElement("p");
+  paceLabel.className = `target-pace target-pace--${pace.state}`;
+  if (pace.state === "complete") {
+    paceLabel.textContent = "Reading complete";
+  } else if (pace.state === "overdue") {
+    paceLabel.textContent = `${pace.remainingPages.toLocaleString("en-SG")} pages remain · target passed`;
+  } else if (pace.state === "no-target") {
+    paceLabel.textContent = `${pace.remainingPages.toLocaleString("en-SG")} pages remain · add a target to plan the pace`;
+  } else {
+    paceLabel.textContent = `${pace.pagesPerDay.toLocaleString("en-SG")} pages/day over the next ${pace.daysAvailable} days`;
+  }
+
+  card.append(top, details, progressLabel, progress, target, paceLabel);
   return card;
 }
 

@@ -67,6 +67,45 @@ export function percentRead(book) {
   return Math.round(Math.min(1, Math.max(0, pagesRead / book.pages)) * 100);
 }
 
+function calendarDayNumber(value) {
+  const parts = value.split("-").map(Number);
+  if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part))) return null;
+  const [year, month, day] = parts;
+  const timestamp = Date.UTC(year, month - 1, day);
+  const parsed = new Date(timestamp);
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) return null;
+  return Math.floor(timestamp / 86_400_000);
+}
+
+export function getReadingPace(book, today = new Date()) {
+  const totalPages = Number.isFinite(book.pages) ? Math.max(0, book.pages) : 0;
+  const pagesRead = Number.isFinite(book.pagesRead) ? Math.max(0, book.pagesRead) : 0;
+  const remainingPages = Math.max(0, totalPages - pagesRead);
+
+  if (!remainingPages) {
+    return { state: "complete", remainingPages: 0, daysAvailable: 0, pagesPerDay: 0 };
+  }
+
+  const targetDay = calendarDayNumber(book.targetDate ?? "");
+  if (targetDay === null) {
+    return { state: "no-target", remainingPages, daysAvailable: 0, pagesPerDay: 0 };
+  }
+
+  const currentDay = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86_400_000);
+  const daysUntilTarget = targetDay - currentDay;
+  if (daysUntilTarget < 0) {
+    return { state: "overdue", remainingPages, daysAvailable: 0, pagesPerDay: 0 };
+  }
+
+  const daysAvailable = daysUntilTarget + 1;
+  return {
+    state: "active",
+    remainingPages,
+    daysAvailable,
+    pagesPerDay: Math.ceil(remainingPages / daysAvailable),
+  };
+}
+
 export function getReadingSummary(items) {
   const finished = items.filter((book) => book.status === "Finished").length;
 
