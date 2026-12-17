@@ -64,7 +64,9 @@ export const books = [
 export function percentRead(book) {
   if (!Number.isFinite(book.pages) || book.pages <= 0) return 0;
   const pagesRead = Number.isFinite(book.pagesRead) ? book.pagesRead : 0;
-  return Math.round(Math.min(1, Math.max(0, pagesRead / book.pages)) * 100);
+  if (pagesRead <= 0) return 0;
+  if (pagesRead >= book.pages) return 100;
+  return Math.max(1, Math.min(99, Math.round((pagesRead / book.pages) * 100)));
 }
 
 export function getReadingSummary(items) {
