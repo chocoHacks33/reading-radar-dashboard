@@ -72,7 +72,12 @@ export function getReadingSummary(items) {
 
   return {
     totalBooks: items.length,
-    pagesRead: items.reduce((total, book) => total + Math.max(0, book.pagesRead || 0), 0),
+    pagesRead: items.reduce((total, { pages, pagesRead }) => {
+      if (!Number.isFinite(pagesRead) || pagesRead <= 0) return total;
+      if (pages === undefined) return total + pagesRead;
+      if (!Number.isFinite(pages) || pages <= 0) return total;
+      return total + Math.min(pagesRead, pages);
+    }, 0),
     currentlyReading: items.filter((book) => book.status === "Reading").length,
     completionRate: items.length ? Math.round((finished / items.length) * 100) : 0,
   };
