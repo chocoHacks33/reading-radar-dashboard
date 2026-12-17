@@ -79,11 +79,11 @@ export function getReadingSummary(items) {
 }
 
 export function formatTargetDate(value, locale = "en-SG") {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "No target date";
   const parts = value.split("-").map(Number);
-  if (parts.length !== 3 || parts.some((part) => !Number.isInteger(part))) return "No target date";
   const [year, month, day] = parts;
   const date = new Date(year, month - 1, day);
-  if (Number.isNaN(date.getTime())) return "No target date";
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return "No target date";
   return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(date);
 }
 
