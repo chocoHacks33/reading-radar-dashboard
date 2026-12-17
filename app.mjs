@@ -1,4 +1,4 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { activePagesLeft, books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
 
@@ -6,6 +6,10 @@ document.querySelector("[data-total-books]").textContent = summary.totalBooks;
 document.querySelector("[data-pages-read]").textContent = summary.pagesRead.toLocaleString("en-SG");
 document.querySelector("[data-currently-reading]").textContent = summary.currentlyReading;
 document.querySelector("[data-completion-rate]").textContent = summary.completionRate + "%";
+
+const remaining = activePagesLeft(books);
+document.querySelector("[data-pages-left]").textContent =
+  remaining.toLocaleString("en-SG") + (remaining === 1 ? " page left" : " pages left");
 
 const shelf = document.querySelector("[data-book-shelf]");
 
