@@ -67,6 +67,14 @@ export function percentRead(book) {
   return Math.round(Math.min(1, Math.max(0, pagesRead / book.pages)) * 100);
 }
 
+export function activePagesLeft(items) {
+  return items.reduce((total, { status, pages, pagesRead }) => {
+    if (status !== "Reading" || !Number.isFinite(pages)) return total;
+    const read = Number.isFinite(pagesRead) ? Math.max(0, pagesRead) : 0;
+    return total + Math.max(0, pages - read);
+  }, 0);
+}
+
 export function getReadingSummary(items) {
   const finished = items.filter((book) => book.status === "Finished").length;
 
