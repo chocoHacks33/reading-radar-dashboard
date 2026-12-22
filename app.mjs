@@ -1,6 +1,7 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { targetClashes, books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
+document.querySelector("#target-clashes").textContent = targetClashes(books);
 
 document.querySelector("[data-total-books]").textContent = summary.totalBooks;
 document.querySelector("[data-pages-read]").textContent = summary.pagesRead.toLocaleString("en-SG");
