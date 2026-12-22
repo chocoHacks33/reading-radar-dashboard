@@ -61,6 +61,15 @@ export const books = [
   },
 ];
 
+export function queueSize(items) {
+  const queue = items.filter((book) => book.status === "Queued");
+  if (!queue.length) return "Queue empty";
+  const pages = queue.reduce((sum, book) => {
+    return sum + (Number.isSafeInteger(book.pages) && book.pages > 0 ? book.pages : 0);
+  }, 0);
+  return queue.length + " queued · " + pages.toLocaleString("en-SG") + " pages";
+}
+
 export function percentRead(book) {
   if (!Number.isFinite(book.pages) || book.pages <= 0) return 0;
   const pagesRead = Number.isFinite(book.pagesRead) ? book.pagesRead : 0;
