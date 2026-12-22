@@ -1,6 +1,7 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { genreCoverage, books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
+document.querySelector("#genre-coverage").textContent = genreCoverage(books);
 
 document.querySelector("[data-total-books]").textContent = summary.totalBooks;
 document.querySelector("[data-pages-read]").textContent = summary.pagesRead.toLocaleString("en-SG");
