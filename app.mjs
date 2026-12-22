@@ -1,6 +1,7 @@
-import { books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
+import { pageShare, books, formatTargetDate, getReadingSummary, percentRead } from "./lib.mjs";
 
 const summary = getReadingSummary(books);
+document.querySelector("#page-share").textContent = pageShare(books);
 
 document.querySelector("[data-total-books]").textContent = summary.totalBooks;
 document.querySelector("[data-pages-read]").textContent = summary.pagesRead.toLocaleString("en-SG");
