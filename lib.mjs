@@ -61,6 +61,20 @@ export const books = [
   },
 ];
 
+export function targetClashes(items) {
+  const seen = new Set();
+  const shared = new Set();
+  for (const { status, targetDate } of items) {
+    if (status === "Finished") continue;
+    const date = new Date(targetDate + "T00:00:00Z");
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== targetDate) continue;
+    if (seen.has(targetDate)) shared.add(targetDate);
+    seen.add(targetDate);
+  }
+  if (!shared.size) return "No overlapping reading targets";
+  return shared.size + (shared.size === 1 ? " shared target day" : " shared target days");
+}
+
 export function percentRead(book) {
   if (!Number.isFinite(book.pages) || book.pages <= 0) return 0;
   const pagesRead = Number.isFinite(book.pagesRead) ? book.pagesRead : 0;
