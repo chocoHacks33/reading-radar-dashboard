@@ -61,6 +61,18 @@ export const books = [
   },
 ];
 
+export function genreCoverage(items) {
+  const all = new Set();
+  const finished = new Set();
+  for (const { genre, status } of items) {
+    const key = genre?.trim().toLowerCase();
+    if (!key) continue;
+    all.add(key);
+    if (status === "Finished") finished.add(key);
+  }
+  return all.size ? "Finished titles in " + finished.size + " of " + all.size + " genres" : "No genres listed";
+}
+
 export function percentRead(book) {
   if (!Number.isFinite(book.pages) || book.pages <= 0) return 0;
   const pagesRead = Number.isFinite(book.pagesRead) ? book.pagesRead : 0;
