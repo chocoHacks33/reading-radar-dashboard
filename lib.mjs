@@ -61,6 +61,17 @@ export const books = [
   },
 ];
 
+export function pageShare(items) {
+  let read = 0;
+  let total = 0;
+  for (const { pages, pagesRead } of items) {
+    if (!Number.isSafeInteger(pages) || pages <= 0) continue;
+    total += pages;
+    if (Number.isSafeInteger(pagesRead)) read += Math.max(0, Math.min(pages, pagesRead));
+  }
+  return total ? Math.round(100 * read / total) + "% of shelf pages" : "No page totals";
+}
+
 export function percentRead(book) {
   if (!Number.isFinite(book.pages) || book.pages <= 0) return 0;
   const pagesRead = Number.isFinite(book.pagesRead) ? book.pagesRead : 0;
