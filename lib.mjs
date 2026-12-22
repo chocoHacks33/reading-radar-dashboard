@@ -61,6 +61,21 @@ export const books = [
   },
 ];
 
+export function closestFinish(items) {
+  let closest;
+  let minimum = Infinity;
+  for (const book of items) {
+    if (book.status !== "Reading" || !Number.isSafeInteger(book.pages) ||
+        !Number.isSafeInteger(book.pagesRead) || book.pagesRead < 0) continue;
+    const left = book.pages - book.pagesRead;
+    if (left > 0 && left < minimum) {
+      closest = book;
+      minimum = left;
+    }
+  }
+  return closest ? "Closest finish · " + closest.title : "No unfinished active books";
+}
+
 export function percentRead(book) {
   if (!Number.isFinite(book.pages) || book.pages <= 0) return 0;
   const pagesRead = Number.isFinite(book.pagesRead) ? book.pagesRead : 0;
